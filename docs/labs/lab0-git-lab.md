@@ -427,10 +427,10 @@ GitHub 是一个基于 Git 的代码托管平台，你可以将你的本地 Git 
 
     ![alt text](../assets/lab0-github1.png)
 
-    在终端运行 `git clone git@github.com:ICS-26Fall-FDU/ICS-26Fall-FDU.github.io.git`（你需要替换成你自己仓库的地址）
+    在终端用刚才复制的地址克隆自己的 fork。下面的 `YOUR-USERNAME` 代表你的 GitHub 用户名。
 
     ```bash
-    user@linux:~# git clone git@github.com:ICS-26Fall-FDU/ICS-26Fall-FDU.github.io.git
+    user@linux:~# git clone git@github.com:YOUR-USERNAME/ICS-26Fall-FDU.github.io.git
     正克隆到 'ICS-26Fall-FDU.github.io'...
     remote: Enumerating objects: 215, done.
     remote: Counting objects: 100% (215/215), done.
@@ -440,7 +440,9 @@ GitHub 是一个基于 Git 的代码托管平台，你可以将你的本地 Git 
     处理 delta 中: 100% (94/94), 完成.
     ```
 
-    下一个 lab 发布时，我们的网页仓库会有更新，需要运行 `git pull`
+    这样克隆后，`git pull` 默认从你自己的 fork（`origin`）拉取更新。下一个 lab 发布后，如果你的 fork 还没同步，即使 `git pull` 显示 `Already up to date.`，本地也可能缺少新讲义。
+
+    打开 GitHub 上自己的 fork，选中 `main` 分支。如果该分支落后于课程仓库，先点击 `Sync fork` → `Update branch`。同步完成后，进入本地仓库目录，在 `main` 分支上运行 `git pull`：
 
     ```bash
     user@linux:~/ICS-26Fall-FDU.github.io# git pull
@@ -449,9 +451,8 @@ GitHub 是一个基于 Git 的代码托管平台，你可以将你的本地 Git 
     remote: Compressing objects: 100% (12/12), done.
     remote: Total 29 (delta 13), reused 27 (delta 12), pack-reused 0 (from 0)
     展开对象中: 100% (29/29), 24.41 KiB | 328.00 KiB/s, 完成.
-    来自 github.com:ICS-26Fall-FDU/ICS-26Fall-FDU.github.io
+    来自 github.com:YOUR-USERNAME/ICS-26Fall-FDU.github.io
         47f244c..800df66  main       -> origin/main
-        b4433a5..5d19f33  gh-pages   -> origin/gh-pages
     更新 47f244c..800df66
     Fast-forward
         docs/misc/ssh.md | 169 +++++++++++++++++++++++++++++++++++++++++++++++++++++++
