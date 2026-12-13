@@ -1740,8 +1740,8 @@
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/lab0-fork.png" data-desc-position="bottom"><img alt="fork" src="../../assets/lab0-fork.png"></a></p>
 <p>然后点击 <code>Code</code>，再选择 <code>SSH</code>，复制这串 URL。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/lab0-github1.png" data-desc-position="bottom"><img alt="alt text" src="../../assets/lab0-github1.png"></a></p>
-<p>在终端运行 <code>git clone git@github.com:ICS-26Fall-FDU/ICS-26Fall-FDU.github.io.git</code>（你需要替换成你自己仓库的地址）</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>user@linux:~#<span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span>git@github.com:ICS-26Fall-FDU/ICS-26Fall-FDU.github.io.git
+<p>在终端用刚才复制的地址克隆自己的 fork。下面的 <code>YOUR-USERNAME</code> 代表你的 GitHub 用户名。</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>user@linux:~#<span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span>git@github.com:YOUR-USERNAME/ICS-26Fall-FDU.github.io.git
 </span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>正克隆到<span class="w"> </span><span class="s1">'ICS-26Fall-FDU.github.io'</span>...
 </span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>remote:<span class="w"> </span>Enumerating<span class="w"> </span>objects:<span class="w"> </span><span class="m">215</span>,<span class="w"> </span><span class="k">done</span>.
 </span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>remote:<span class="w"> </span>Counting<span class="w"> </span>objects:<span class="w"> </span><span class="m">100</span>%<span class="w"> </span><span class="o">(</span><span class="m">215</span>/215<span class="o">)</span>,<span class="w"> </span><span class="k">done</span>.
@@ -1750,22 +1750,22 @@
 </span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>接收对象中:<span class="w"> </span><span class="m">100</span>%<span class="w"> </span><span class="o">(</span><span class="m">215</span>/215<span class="o">)</span>,<span class="w"> </span><span class="m">787</span>.02<span class="w"> </span>KiB<span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="m">66</span>.00<span class="w"> </span>KiB/s,<span class="w"> </span>完成.
 </span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>处理<span class="w"> </span>delta<span class="w"> </span>中:<span class="w"> </span><span class="m">100</span>%<span class="w"> </span><span class="o">(</span><span class="m">94</span>/94<span class="o">)</span>,<span class="w"> </span>完成.
 </span></code></pre></div>
-<p>下一个 lab 发布时，我们的网页仓库会有更新，需要运行 <code>git pull</code></p>
+<p>这样克隆后，<code>git pull</code> 默认从你自己的 fork（<code>origin</code>）拉取更新。下一个 lab 发布后，如果你的 fork 还没同步，即使 <code>git pull</code> 显示 <code>Already up to date.</code>，本地也可能缺少新讲义。</p>
+<p>打开 GitHub 上自己的 fork，选中 <code>main</code> 分支。如果该分支落后于课程仓库，先点击 <code>Sync fork</code> → <code>Update branch</code>。同步完成后，进入本地仓库目录，在 <code>main</code> 分支上运行 <code>git pull</code>：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>user@linux:~/ICS-26Fall-FDU.github.io#<span class="w"> </span>git<span class="w"> </span>pull
 </span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>remote:<span class="w"> </span>Enumerating<span class="w"> </span>objects:<span class="w"> </span><span class="m">50</span>,<span class="w"> </span><span class="k">done</span>.
 </span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>remote:<span class="w"> </span>Counting<span class="w"> </span>objects:<span class="w"> </span><span class="m">100</span>%<span class="w"> </span><span class="o">(</span><span class="m">50</span>/50<span class="o">)</span>,<span class="w"> </span><span class="k">done</span>.
 </span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>remote:<span class="w"> </span>Compressing<span class="w"> </span>objects:<span class="w"> </span><span class="m">100</span>%<span class="w"> </span><span class="o">(</span><span class="m">12</span>/12<span class="o">)</span>,<span class="w"> </span><span class="k">done</span>.
 </span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>remote:<span class="w"> </span>Total<span class="w"> </span><span class="m">29</span><span class="w"> </span><span class="o">(</span>delta<span class="w"> </span><span class="m">13</span><span class="o">)</span>,<span class="w"> </span>reused<span class="w"> </span><span class="m">27</span><span class="w"> </span><span class="o">(</span>delta<span class="w"> </span><span class="m">12</span><span class="o">)</span>,<span class="w"> </span>pack-reused<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">(</span>from<span class="w"> </span><span class="m">0</span><span class="o">)</span>
 </span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>展开对象中:<span class="w"> </span><span class="m">100</span>%<span class="w"> </span><span class="o">(</span><span class="m">29</span>/29<span class="o">)</span>,<span class="w"> </span><span class="m">24</span>.41<span class="w"> </span>KiB<span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="m">328</span>.00<span class="w"> </span>KiB/s,<span class="w"> </span>完成.
-</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>来自<span class="w"> </span>github.com:ICS-26Fall-FDU/ICS-26Fall-FDU.github.io
+</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>来自<span class="w"> </span>github.com:YOUR-USERNAME/ICS-26Fall-FDU.github.io
 </span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="w">    </span>47f244c..800df66<span class="w">  </span>main<span class="w">       </span>-&gt;<span class="w"> </span>origin/main
-</span><span id="__span-19-9"><a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a><span class="w">    </span>b4433a5..5d19f33<span class="w">  </span>gh-pages<span class="w">   </span>-&gt;<span class="w"> </span>origin/gh-pages
-</span><span id="__span-19-10"><a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a>更新<span class="w"> </span>47f244c..800df66
-</span><span id="__span-19-11"><a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a>Fast-forward
-</span><span id="__span-19-12"><a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a><span class="w">    </span>docs/misc/ssh.md<span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="m">169</span><span class="w"> </span>+++++++++++++++++++++++++++++++++++++++++++++++++++++++
-</span><span id="__span-19-13"><a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a><span class="w">    </span>mkdocs.yml<span class="w">       </span><span class="p">|</span><span class="w">   </span><span class="m">3</span><span class="w"> </span>+-
-</span><span id="__span-19-14"><a id="__codelineno-19-14" name="__codelineno-19-14" href="#__codelineno-19-14"></a><span class="w">    </span><span class="m">2</span><span class="w"> </span>files<span class="w"> </span>changed,<span class="w"> </span><span class="m">171</span><span class="w"> </span>insertions<span class="o">(</span>+<span class="o">)</span>,<span class="w"> </span><span class="m">1</span><span class="w"> </span>deletion<span class="o">(</span>-<span class="o">)</span>
-</span><span id="__span-19-15"><a id="__codelineno-19-15" name="__codelineno-19-15" href="#__codelineno-19-15"></a><span class="w">    </span>create<span class="w"> </span>mode<span class="w"> </span><span class="m">100644</span><span class="w"> </span>docs/misc/ssh.md
+</span><span id="__span-19-9"><a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a>更新<span class="w"> </span>47f244c..800df66
+</span><span id="__span-19-10"><a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a>Fast-forward
+</span><span id="__span-19-11"><a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a><span class="w">    </span>docs/misc/ssh.md<span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="m">169</span><span class="w"> </span>+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+</span><span id="__span-19-12"><a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a><span class="w">    </span>mkdocs.yml<span class="w">       </span><span class="p">|</span><span class="w">   </span><span class="m">3</span><span class="w"> </span>+-
+</span><span id="__span-19-13"><a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a><span class="w">    </span><span class="m">2</span><span class="w"> </span>files<span class="w"> </span>changed,<span class="w"> </span><span class="m">171</span><span class="w"> </span>insertions<span class="o">(</span>+<span class="o">)</span>,<span class="w"> </span><span class="m">1</span><span class="w"> </span>deletion<span class="o">(</span>-<span class="o">)</span>
+</span><span id="__span-19-14"><a id="__codelineno-19-14" name="__codelineno-19-14" href="#__codelineno-19-14"></a><span class="w">    </span>create<span class="w"> </span>mode<span class="w"> </span><span class="m">100644</span><span class="w"> </span>docs/misc/ssh.md
 </span></code></pre></div>
 <p>如果你在自己的本地仓库提交了 commit，你就可以执行 <code>git push</code>，然后在 GitHub 上向我们的仓库发起 Pull Request，此部分可能会给你的实验提供附加分。</p>
 </details>
@@ -1896,7 +1896,7 @@
     <span class="md-icon" title="最后更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年10月24日 14:52:47 UTC">2026年10月24日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月12日 18:30:52 UTC">2026年12月12日</span>
   </span>
 
     
@@ -1911,50 +1911,6 @@
 
     
     
-    
-      
-  <span class="md-source-file__fact">
-    
-      
-  <span class="md-icon" title="贡献者">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"></path></svg>
-  </span>
-  <span>GitHub</span>
-
-    
-    <nav>
-      
-        <a href="https://github.com/realZillionX" class="md-author" title="@realZillionX">
-          
-          <img src="https://avatars.githubusercontent.com/u/222244174?v=4&amp;size=72" alt="realZillionX">
-        </a>
-      
-        <a href="https://github.com/JurFal" class="md-author" title="@JurFal">
-          
-          <img src="https://avatars.githubusercontent.com/u/112413958?v=4&amp;size=72" alt="JurFal">
-        </a>
-      
-        <a href="https://github.com/web-flow" class="md-author" title="@web-flow">
-          
-          <img src="https://avatars.githubusercontent.com/u/19864447?v=4&amp;size=72" alt="web-flow">
-        </a>
-      
-        <a href="https://github.com/Zecyel" class="md-author" title="@Zecyel">
-          
-          <img src="https://avatars.githubusercontent.com/u/106328128?v=4&amp;size=72" alt="Zecyel">
-        </a>
-      
-      
-      
-        
-          <a href="https://github.com/ICS-26Fall-FDU/ICS-26Fall-FDU.github.io/blob/main/docs/labs/lab0-git-lab.md" class="md-author md-author--more">
-            +1
-          </a>
-        
-      
-    </nav>
-  </span>
-
     
   </aside>
 
