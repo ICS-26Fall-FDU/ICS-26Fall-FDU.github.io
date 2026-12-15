@@ -41,14 +41,14 @@ graph TD
     Decode --> Execute[执行 execute]
     Execute --> Memory[访存 memory_stage]
     Memory --> WriteBack[写回 write_back]
-    WriteBack --> UpdatePC[更新 update_pc]
+    WriteBack -->|STAT = AOK| UpdatePC[更新 update_pc]
     UpdatePC --> End((周期结束，记录状态))
     End --> Start
     
     Fetch -.->|遇到 0xFF 等非法操作码| INS((STAT = INS 停机))
     Fetch -.->|遇到 halt 指令| HLT((STAT = HLT 停机))
     Fetch -.->|PC 超出内存边界| ADR((STAT = ADR 停机))
-    Memory -.->|内存读写越界| ADR2((STAT = ADR 停机))
+    WriteBack -.->|访存已触发 ADR| ADR2((STAT = ADR 停机))
 ```
 
 *注：在 `memory_stage` 阶段，如果因为向非法地址（如负数地址）写入而触发了 `ADR` 异常，该指令的 `write_back` 阶段仍会执行（例如完成 `%rsp` 的递减写回），随后状态机才会在 `update_pc` 前被异常拦截并停机。这一逻辑已经为你写好。*
