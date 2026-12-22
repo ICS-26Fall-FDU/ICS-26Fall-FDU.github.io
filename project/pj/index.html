@@ -1331,14 +1331,14 @@
     Decode --&gt; Execute[执行 execute]
     Execute --&gt; Memory[访存 memory_stage]
     Memory --&gt; WriteBack[写回 write_back]
-    WriteBack --&gt; UpdatePC[更新 update_pc]
+    WriteBack --&gt;|STAT = AOK| UpdatePC[更新 update_pc]
     UpdatePC --&gt; End((周期结束，记录状态))
     End --&gt; Start
 
     Fetch -.-&gt;|遇到 0xFF 等非法操作码| INS((STAT = INS 停机))
     Fetch -.-&gt;|遇到 halt 指令| HLT((STAT = HLT 停机))
     Fetch -.-&gt;|PC 超出内存边界| ADR((STAT = ADR 停机))
-    Memory -.-&gt;|内存读写越界| ADR2((STAT = ADR 停机))</code></pre>
+    WriteBack -.-&gt;|访存已触发 ADR| ADR2((STAT = ADR 停机))</code></pre>
 <p><em>注：在 <code>memory_stage</code> 阶段，如果因为向非法地址（如负数地址）写入而触发了 <code>ADR</code> 异常，该指令的 <code>write_back</code> 阶段仍会执行（例如完成 <code>%rsp</code> 的递减写回），随后状态机才会在 <code>update_pc</code> 前被异常拦截并停机。这一逻辑已经为你写好。</em></p>
 <hr>
 <h3 id="corner-cases">边界情况与特殊语义警告 (Corner Cases)</h3>
@@ -1414,7 +1414,7 @@
     <span class="md-icon" title="最后更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年11月19日 03:09:33 UTC">2026年11月19日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月15日 11:13:26 UTC">2026年12月15日</span>
   </span>
 
     
@@ -1429,6 +1429,44 @@
 
     
     
+    
+      
+  <span class="md-source-file__fact">
+    
+      
+  <span class="md-icon" title="贡献者">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"></path></svg>
+  </span>
+  <span>GitHub</span>
+
+    
+    <nav>
+      
+        <a href="https://github.com/mrsouth132-prog" class="md-author" title="@mrsouth132-prog">
+          
+          <img src="https://avatars.githubusercontent.com/u/266220786?v=4&amp;size=72" alt="mrsouth132-prog">
+        </a>
+      
+        <a href="https://github.com/JurFal" class="md-author" title="@JurFal">
+          
+          <img src="https://avatars.githubusercontent.com/u/112413958?v=4&amp;size=72" alt="JurFal">
+        </a>
+      
+        <a href="https://github.com/web-flow" class="md-author" title="@web-flow">
+          
+          <img src="https://avatars.githubusercontent.com/u/19864447?v=4&amp;size=72" alt="web-flow">
+        </a>
+      
+        <a href="https://github.com/ryannyui" class="md-author" title="@ryannyui">
+          
+          <img src="https://avatars.githubusercontent.com/u/282763419?v=4&amp;size=72" alt="ryannyui">
+        </a>
+      
+      
+      
+    </nav>
+  </span>
+
     
   </aside>
 
