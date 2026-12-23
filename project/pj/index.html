@@ -1335,10 +1335,10 @@
     UpdatePC --&gt; End((周期结束，记录状态))
     End --&gt; Start
 
-    Fetch -.-&gt;|遇到 0xFF 等非法操作码| INS((STAT = INS 停机))
-    Fetch -.-&gt;|遇到 halt 指令| HLT((STAT = HLT 停机))
-    Fetch -.-&gt;|PC 超出内存边界| ADR((STAT = ADR 停机))
-    WriteBack -.-&gt;|访存已触发 ADR| ADR2((STAT = ADR 停机))</code></pre>
+    Fetch -.-&gt;|遇到 0xFF 等非法操作码| INS(("记录最终状态&lt;br/&gt;STAT = INS 停机"))
+    Fetch -.-&gt;|遇到 halt 指令| HLT(("记录最终状态&lt;br/&gt;STAT = HLT 停机"))
+    Fetch -.-&gt;|PC 超出内存边界| ADR(("记录最终状态&lt;br/&gt;STAT = ADR 停机"))
+    WriteBack -.-&gt;|访存已触发 ADR| ADR2(("记录最终状态&lt;br/&gt;STAT = ADR 停机"))</code></pre>
 <p><em>注：在 <code>memory_stage</code> 阶段，如果因为向非法地址（如负数地址）写入而触发了 <code>ADR</code> 异常，该指令的 <code>write_back</code> 阶段仍会执行（例如完成 <code>%rsp</code> 的递减写回），随后状态机才会在 <code>update_pc</code> 前被异常拦截并停机。这一逻辑已经为你写好。</em></p>
 <details class="tip">
 <summary>可选阅读：Y86-64 数据通路可视化</summary>
@@ -1451,26 +1451,26 @@
           <img src="https://avatars.githubusercontent.com/u/112413958?v=4&amp;size=72" alt="JurFal">
         </a>
       
-        <a href="https://github.com/Melting-nq" class="md-author" title="@Melting-nq">
-          
-          <img src="https://avatars.githubusercontent.com/u/329067606?v=4&amp;size=72" alt="Melting-nq">
-        </a>
-      
         <a href="https://github.com/web-flow" class="md-author" title="@web-flow">
           
           <img src="https://avatars.githubusercontent.com/u/19864447?v=4&amp;size=72" alt="web-flow">
         </a>
       
-        <a href="https://github.com/mrsouth132-prog" class="md-author" title="@mrsouth132-prog">
+        <a href="https://github.com/Melting-nq" class="md-author" title="@Melting-nq">
           
-          <img src="https://avatars.githubusercontent.com/u/266220786?v=4&amp;size=72" alt="mrsouth132-prog">
+          <img src="https://avatars.githubusercontent.com/u/329067606?v=4&amp;size=72" alt="Melting-nq">
+        </a>
+      
+        <a href="https://github.com/momoli-li" class="md-author" title="@momoli-li">
+          
+          <img src="https://avatars.githubusercontent.com/u/266250127?v=4&amp;size=72" alt="momoli-li">
         </a>
       
       
       
         
           <a href="https://github.com/ICS-26Fall-FDU/ICS-26Fall-FDU.github.io/blob/main/docs/project/pj.md" class="md-author md-author--more">
-            +1
+            +2
           </a>
         
       
