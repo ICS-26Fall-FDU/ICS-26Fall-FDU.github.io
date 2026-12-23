@@ -1340,6 +1340,10 @@
     Fetch -.-&gt;|PC 超出内存边界| ADR((STAT = ADR 停机))
     WriteBack -.-&gt;|访存已触发 ADR| ADR2((STAT = ADR 停机))</code></pre>
 <p><em>注：在 <code>memory_stage</code> 阶段，如果因为向非法地址（如负数地址）写入而触发了 <code>ADR</code> 异常，该指令的 <code>write_back</code> 阶段仍会执行（例如完成 <code>%rsp</code> 的递减写回），随后状态机才会在 <code>update_pc</code> 前被异常拦截并停机。这一逻辑已经为你写好。</em></p>
+<details class="tip">
+<summary>可选阅读：Y86-64 数据通路可视化</summary>
+<p><a href="https://github.com/Melting-nq">Melting-nq</a> 同学开发并维护了一个 <a href="https://melting-nq.github.io/Y86-Visualizer-Web/">Y86-64 数据通路可视化演示</a>。感兴趣的同学可以在浏览器中运行 <code>.yo</code> 程序，逐阶段观察指令执行、寄存器、内存及 PC 的变化。</p>
+</details>
 <hr>
 <h3 id="corner-cases">边界情况与特殊语义警告 (Corner Cases)</h3>
 <p>在实现具体逻辑时，请务必参考 CS:APP 课本第四章，严格遵守 Y86-64 架构下的一些极端行为规定，否则你的结果将无法通过自动化测试：</p>
@@ -1414,7 +1418,7 @@
     <span class="md-icon" title="最后更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月15日 11:13:26 UTC">2026年12月15日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月23日 16:09:37 UTC">2026年12月23日</span>
   </span>
 
     
@@ -1442,14 +1446,14 @@
     
     <nav>
       
-        <a href="https://github.com/mrsouth132-prog" class="md-author" title="@mrsouth132-prog">
-          
-          <img src="https://avatars.githubusercontent.com/u/266220786?v=4&amp;size=72" alt="mrsouth132-prog">
-        </a>
-      
         <a href="https://github.com/JurFal" class="md-author" title="@JurFal">
           
           <img src="https://avatars.githubusercontent.com/u/112413958?v=4&amp;size=72" alt="JurFal">
+        </a>
+      
+        <a href="https://github.com/Melting-nq" class="md-author" title="@Melting-nq">
+          
+          <img src="https://avatars.githubusercontent.com/u/329067606?v=4&amp;size=72" alt="Melting-nq">
         </a>
       
         <a href="https://github.com/web-flow" class="md-author" title="@web-flow">
@@ -1457,12 +1461,18 @@
           <img src="https://avatars.githubusercontent.com/u/19864447?v=4&amp;size=72" alt="web-flow">
         </a>
       
-        <a href="https://github.com/ryannyui" class="md-author" title="@ryannyui">
+        <a href="https://github.com/mrsouth132-prog" class="md-author" title="@mrsouth132-prog">
           
-          <img src="https://avatars.githubusercontent.com/u/282763419?v=4&amp;size=72" alt="ryannyui">
+          <img src="https://avatars.githubusercontent.com/u/266220786?v=4&amp;size=72" alt="mrsouth132-prog">
         </a>
       
       
+      
+        
+          <a href="https://github.com/ICS-26Fall-FDU/ICS-26Fall-FDU.github.io/blob/main/docs/project/pj.md" class="md-author md-author--more">
+            +1
+          </a>
+        
       
     </nav>
   </span>
