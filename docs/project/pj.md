@@ -57,8 +57,6 @@ graph TD
 
     [Melting-nq](https://github.com/Melting-nq) 同学开发并维护了一个 [Y86-64 数据通路可视化演示](https://melting-nq.github.io/Y86-Visualizer-Web/)。感兴趣的同学可以在浏览器中运行 `.yo` 程序，逐阶段观察指令执行、寄存器、内存及 PC 的变化。
 
-    该工具仅供辅助理解，不替代独立实现与课程评测。
-
 ---
 
 ### 边界情况与特殊语义警告 (Corner Cases)
