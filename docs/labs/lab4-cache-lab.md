@@ -165,7 +165,9 @@ void transpose_submit(int M, int N, int A[N][M], int B[M][N]);
 ./test-trans -M 32 -N 32
 ```
 
-`test-trans` 会先运行 `tracegen` 检查正确性，再用 valgrind 记录访存并交给 `csim-ref` 计数。第 i 个注册函数的 trace 保存在 `trace.fi`，可以逐条查看命中情况：
+`test-trans` 在 Valgrind 下运行 `tracegen`。转置函数返回后，`tracegen` 先写入结束标记，再检查 A 是否被修改、B 是否正确。不要在转置函数里调用 `is_transpose`，否则自检时对 A 和 B 的读取也会参与 miss 统计。
+
+验证通过后，`csim-ref` 根据筛选出的访存记录统计 miss。第 i 个注册函数的 trace 保存在 `trace.fi`，可以逐条查看命中情况：
 
 ```bash
 ./csim-ref -v -s 5 -E 1 -b 5 -t trace.f0 > result.txt
@@ -231,6 +233,8 @@ $$
 ```
 
 结果不正确时得 0 分。结果正确时，miss ≤ 3999 得 25 分，miss ≥ 35000 得 0 分。两条线之间按 `25 × (35000 − miss) / (35000 − 3999)` 线性给分。例如，20000 次 miss 约得 12.096 分。
+
+`tracegen-mul` 会在乘法函数返回后检查 A、B 和 C。不要在乘法函数里调用 `is_mul`，否则重算矩阵乘积时的访存也会参与 miss 统计。
 
 第 i 个注册函数的 trace 保存在 `trace.mi`。
 
