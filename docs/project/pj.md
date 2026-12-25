@@ -72,13 +72,10 @@ graph TD
 
 #### 异常与机器状态 (`STAT`)
 
-!!! info "合法的 icode 与指令类型"
+??? info "合法的 icode 与指令类型"
     看下图的第 0 字节（Byte 0）。左格是高 4 位（`icode`），表示指令类型。右格是低 4 位（`ifun`），用于区分具体操作或条件。本项目的合法 `icode` 为 `0x0` 至 `0xB`。
-
-<figure markdown="span">
-  ![Y86-64 指令编码，首字节左格依次为 0 halt、1 nop、2 rrmovq 或 cmovXX、3 irmovq、4 rmmovq、5 mrmovq、6 OPq、7 jXX、8 call、9 ret、A pushq、B popq](../assets/y86-64-instructions.png)
-  <figcaption>Y86-64 指令集，出自 Bryant 和 O’Hallaron《深入理解计算机系统》第 3 版，<a href="https://csapp.cs.cmu.edu/3e/ics3/arch/isa.pdf">图 4.2</a>。</figcaption>
-</figure>
+    ![Y86-64 指令编码，首字节左格依次为 0 halt、1 nop、2 rrmovq 或 cmovXX、3 irmovq、4 rmmovq、5 mrmovq、6 OPq、7 jXX、8 call、9 ret、A pushq、B popq](../assets/y86-64-instructions.png)
+    Y86-64 指令集，出自 Bryant 和 O’Hallaron《深入理解计算机系统》第 3 版，图 4.2。
 
 发生异常时，你需要更新 CPU 的机器状态 `STAT`：
 
