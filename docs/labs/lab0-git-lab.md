@@ -463,7 +463,9 @@ GitHub 是一个基于 Git 的代码托管平台，你可以将你的本地 Git 
 
     如果你在自己的本地仓库提交了 commit，你就可以执行 `git push`，然后在 GitHub 上向我们的仓库发起 Pull Request，此部分可能会给你的实验提供附加分。
 
-    如果使用新建的本地分支且尚未设置上游，可以先执行 `git push -u origin <分支名>`，将 `<分支名>` 替换为当前分支名；这里的 `origin` 指向自己的 fork。该命令推送分支并建立上游跟踪关系，之后通常可以直接使用 `git push`。如果启用了 `push.autoSetupRemote=true` 等配置，首次无参数推送也可能自动设置上游；已跟踪 `origin/main` 的 `main` 分支通常无需这一步。
+    如果新建的分支还没有上游，首次推送时可以执行 `git push -u origin <分支名>`，把 `<分支名>` 换成当前分支名。`-u` 会将远程同名分支设为上游，之后在这个分支上直接运行 `git push` 即可。
+
+    克隆后，`main` 通常已跟踪 `origin/main`，无需再设置上游。如果启用了 `push.autoSetupRemote=true`，Git 也可以在首次执行 `git push` 时自动设置上游。
 
 ### 作业提交流程：使用模板仓库
 
