@@ -55,3 +55,110 @@ html {
   font-size: 1.3em;
   font-weight: 700;
 }
+
+/* Y86-64 指令编码解析器 */
+.y86 {
+  --y86-line: var(--md-default-fg-color--lightest);
+  --y86-accent: var(--md-typeset-a-color);
+  font-size: .72rem;
+  margin: 1em 0;
+}
+
+.y86-map, .y86-fields:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .3rem;
+}
+
+.y86-map button, .y86-panel, .y86-panel input {
+  border: 1px solid var(--y86-line);
+  border-radius: .25rem;
+  padding: .4rem;
+  color: inherit;
+}
+
+.y86-map button {
+  background: var(--md-default-bg-color);
+  font: inherit;
+  font-weight: 600;
+}
+
+.y86-map button:nth-child(n+13) {
+  color: light-dark(#aa3026, #ff978d);
+  background: color-mix(in srgb, currentColor 5%, transparent);
+}
+
+.y86-map button:enabled {
+  cursor: pointer;
+}
+
+.y86-map button:enabled:hover, .y86-map button[aria-current] {
+  border-color: currentColor;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.y86-map button:nth-child(-n+12)[aria-current] {
+  color: var(--y86-accent);
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.y86-map button:focus-visible, .y86-panel input:focus {
+  outline: 2px solid var(--y86-accent);
+  outline-offset: 2px;
+}
+
+.y86-map code, .y86-fields code {
+  display: block;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.y86-panel {
+  margin-top: .45rem;
+  padding: .8rem;
+}
+
+.y86-panel label, .y86-result {
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.y86-panel input, .y86-result {
+  display: block;
+  width: 100%;
+  font-family: var(--md-code-font-family);
+  overflow-wrap: anywhere;
+}
+
+.y86-panel input {
+  margin: .5rem 0;
+  background: var(--md-code-bg-color);
+  font-size: .8rem;
+}
+
+.y86-fields:not([hidden]) {
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: .5rem;
+  text-align: center;
+  color: var(--y86-accent);
+}
+
+.y86-fields span {
+  padding: .3rem;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  border-top: 2px solid currentColor;
+}
+
+.y86-fields span + span {
+  color: light-dark(#08766d, #60dace);
+}
+
+.y86-fields code {
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+@media (max-width: 36em) {
+  .y86-map { grid-template-columns: repeat(2, 1fr); }
+}

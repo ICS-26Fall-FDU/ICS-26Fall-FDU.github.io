@@ -86,6 +86,7 @@ markdown_extensions:
   - pymdownx.blocks.caption
 
 extra_javascript:
+  - javascripts/y86-decoder.js
   - javascripts/katex.js
   - https://unpkg.com/katex@0/dist/katex.min.js
   - https://unpkg.com/katex@0/dist/contrib/auto-render.min.js
@@ -107,6 +108,7 @@ nav:
     - Lab4：CacheLab: labs/lab4-cache-lab.md
   - 项目:
     - Y86-64 Simulator: project/pj.md
+    - 指令编码解析器: project/y86-decoder.md
   - 杂项: 
     - 使用 SSH: misc/ssh.md
     - Coding Agent 入门: misc/coding-agent.md
